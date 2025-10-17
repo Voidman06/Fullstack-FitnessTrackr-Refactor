@@ -36,6 +36,21 @@ export async function createActivity(token, activity) {
   }
 }
 
+export async function getActivity(token, id) {
+  const response = await fetch(API + `/activities/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  const data = await response.json();
+  if (!response.ok) {
+    throw Error(data.message || "Failed to fetch");
+  }
+  return data;
+}
+
 /**
  * Requests the API to delete the activity with the given ID.
  * A valid token is required.
